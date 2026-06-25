@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% block content %}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"> 
+<style>
+    /* Custom Styles */
+    .border-primary {
+  border-color: #007bff !important;
+}
+    .text-purple {
+      color: #6f42c1 !important;
+    }
+    .btn-primary {
+    background-color: #007bff !important; /* Your custom bluish color */
+    color: #fff !important;
+    border-color: #007bff !important;
+  }
+
+   .btn-secondary {
+    background-color:rgb(255, 255, 255) !important; 
+    color: #007bff !important;
+    border-color: #007bff  !important;
+  }
+
+  .btn-primary:hover,
+  .btn-primary:focus {
+    background-color: #0056b3 !important; /* Darker on hover/focus */
+    border-color: #0056b3 !important;
+    color: #fff !important;
+  }
+
+  .btn-secondary:hover,
+  .btn-secondary:focus {
+    background-color: #0056b3 !important; /* Darker on hover/focus */
+    border-color: #0056b3 !important;
+    color: #fff !important;
+  }
+
+  .btn-primary:active {
+    background-color: #003f88 !important; /* Darkest on click */
+    border-color: #003f88 !important;
+    color: #fff !important;
+  }
+    
+  .btn-secondary:active {
+    background-color: #003f88 !important; /* Darkest on click */
+    border-color: #003f88 !important;
+    color: #fff !important;
+  }
+</style>
+  <div class="container py-4">
+    <h2 class="mt-2 mb-4">Available Cars</h2>
+
+    <!-- Filter Bar -->
+    <form method="get" class="row g-3 mb-5 pb-5">
+      
+    </form>
+
+    <div class="row row-cols-1 row-cols-md-2 g-4 mt-4 pt-4">
+      {% for car in cars %}
+      <div class="col pb-5 mb-5">
+        <div class="position-relative card p-3 shadow border border-2 border-primary rounded ">
+          <div class="position-absolute top-0 start-50 translate-middle" style="z-index: 2; width: 100%; max-width: 450px;">
+    <img src="{{ car.image.url }}"  class="img-fluid rounded w-100 h-auto" >
+  </div>
+
+          <div class="card-body mt-5">
+            <div class="row g-3">
+              <div class="col-6 mt-5">
+                <div class="fs-3 fw-bold text-uppercase">{{ car.brand }} {{ car.model }}</div>
+                <div class="mt-2 mb-3 small text-muted"> 
+  <div><i class="bi bi-person-fill"></i> {{ car.seating_capacity }} Seats</div>
+  <div><i class="bi bi-gear"></i> {{ car.transmission }}</div>
+  <div><i class="bi bi-fuel-pump"></i> {{ car.fuel_type }}</div>
+  <div><i class="bi bi-clock"></i> Overtime: PKR 350/hr</div>
+</div>
+                <div style="height: 3px;"></div>
+                <div>
+                  <hr class="my-2">
+                  <div class="small mt-2 text-muted">Refill fuel at the end of the day or pay PKR 40/KM</div>
+                </div>
+                  <div class="text-start mt-2">
+  <a href="{% url 'car-detail' car.id %}" class="text-danger small">View Detail</a>
+</div>
+
+
+              </div>
+              <div class="col-6 text-center mt-5">
+                <div class="text-purple fw-bold small">BEST PRICE RATE SELECTED!</div>
+                <div class="text-muted small"><del>{{ car.original_price }}</del></div>
+                <div class="fs-2 fw-bold">{{ car.rental_price_wd|floatformat:0 }} <span class="fs-6">PKR/day</span></div>
+                <button onclick="window.location.href='{% url 'car-list' %}'" 
+        class="btn btn-primary d-flex align-items-center justify-content-center mx-auto d-block" 
+        style="width: 200px; height: 60px;">
+  With Driver
+</button>
+<div style="width: 200px;" class="mx-auto">
+  <hr class="my-2">
+  <div class="mt-2 small text-uppercase text-start ">Free Cancellation</div>
+  <div class="fs-3 fw-bold text-start ">{{ car.rental_price_wod|floatformat:0 }} <span class="fs-6">PKR/day</span></div>
+</div>
+                
+                <button onclick="window.location.href='{% url 'car-list' %}'" 
+        class="btn btn-secondary d-flex align-items-center justify-content-center mx-auto d-block" 
+        style="width: 200px; height: 60px;">
+  Self Drive
+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+{% endblock %}
